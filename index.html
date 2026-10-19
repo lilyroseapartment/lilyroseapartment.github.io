@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Resident Portal · Lily Rose Apartment</title>
+  <meta name="description" content="Report issues, track your case and more for Lily Rose Apartment residents.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Cpath d='M8 26V12l8-6 8 6v14h-6v-7h-4v7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>Preview mode: not connected yet, nothing will be saved.</div>
+  <div id="preview-banner" class="demo-banner" hidden>Committee preview: features marked "Coming soon" are not available to residents yet.</div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-initials>LR</span>
+        <span>
+          <span class="brand-name" data-building>Lily Rose Apartment</span>
+          <span class="brand-sub">Resident Portal</span>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap main narrow">
+    <div class="page-head">
+      <h1 data-portal>Lily Rose Resident Portal</h1>
+      <p>What would you like to do today?</p>
+    </div>
+
+    <nav class="menu" aria-label="Services">
+      <a class="tile" href="report.html">
+        <span class="tile-icon" aria-hidden="true">🚩</span>
+        <span class="tile-text">
+          <strong>Report an Issue</strong>
+          <span>Security, parking, leaks, cleanliness, suggestions and more</span>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">›</span>
+      </a>
+      <a class="tile" href="track.html">
+        <span class="tile-icon" aria-hidden="true">🔍</span>
+        <span class="tile-text">
+          <strong>Track My Case</strong>
+          <span>Check progress and reply to the management office</span>
+        </span>
+        <span class="tile-arrow" aria-hidden="true">›</span>
+      </a>
+      <div class="tile tile-soon" id="tile-visitor" aria-disabled="true" hidden>
+        <span class="tile-icon" aria-hidden="true">👤＋</span>
+        <span class="tile-text">
+          <strong>Invite Visitor <span class="soon">Coming soon</span></strong>
+          <span>Register your visitors before they arrive at the guardhouse</span>
+        </span>
+      </div>
+    </nav>
+
+    <div class="card note">
+      <strong>Need help?</strong>
+      <p>The management office is open 9am – 5pm. If you have lost your case ID, please contact the management office to retrieve it.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> <span data-building>Lily Rose Apartment</span> · <a href="privacy.html">Privacy notice</a></p>
+      <p data-contact hidden></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Feature switches live in config.js (FEATURES).
+    const visitor = CFG.FEATURES.INVITE_VISITOR;
+    if (visitor === 'on' || (visitor === 'preview' && isPreview())) $('#tile-visitor').hidden = false;
+    if (isPreview()) $('#preview-banner').hidden = false;
+  </script>
+</body>
+</html>

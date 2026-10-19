@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Track My Case · Lily Rose Apartment</title>
+  <meta name="description" content="Check the status of a complaint you reported.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e3a5f'/%3E%3Cpath d='M8 26V12l8-6 8 6v14h-6v-7h-4v7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>Preview mode: not connected yet, showing sample data.</div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-initials>LR</span>
+        <span>
+          <span class="brand-name" data-building>Lily Rose Apartment</span>
+          <span class="brand-sub">Resident Portal</span>
+        </span>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="report.html">Report an issue</a>
+        <a href="track.html" class="active">Track my case</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap main narrow">
+    <div class="page-head">
+      <h1>Track my case</h1>
+      <p>Enter the case ID you received and the phone number you used. Lost your case ID? Please contact the management office.</p>
+    </div>
+
+    <form id="track-form" class="card" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="caseId">Case ID</label>
+          <input id="caseId" name="caseId" placeholder="e.g. APT-2026-0001" autocapitalize="characters" spellcheck="false" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 012-345 6789" required>
+        </div>
+      </div>
+      <div class="alert alert-error" id="track-error" hidden></div>
+      <div class="form-foot">
+        <span></span>
+        <button type="submit" class="btn btn-primary" id="track-btn">Check status</button>
+      </div>
+    </form>
+
+    <section id="result" class="card" hidden>
+      <div class="result-head">
+        <div>
+          <p class="muted small">Case ID</p>
+          <h2 id="r-id"></h2>
+        </div>
+        <span class="badge" id="r-status"></span>
+      </div>
+
+      <ol class="timeline" id="r-timeline"></ol>
+
+      <dl class="details">
+        <div><dt>Category</dt><dd id="r-category"></dd></div>
+        <div><dt>Location</dt><dd id="r-location"></dd></div>
+        <div id="r-duration-row" hidden><dt>Time to close</dt><dd id="r-duration"></dd></div>
+      </dl>
+
+      <div class="thread-wrap">
+        <h3>Updates</h3>
+        <p class="muted small" id="r-thread-empty">No updates from the management office yet.</p>
+        <ol class="thread" id="r-thread"></ol>
+
+        <form id="reply-form" class="reply" novalidate>
+          <label for="reply">Reply to the management office</label>
+          <textarea id="reply" name="reply" rows="3" maxlength="1000" placeholder="e.g. Any update? The issue is still happening."></textarea>
+          <div class="reply-foot">
+            <span class="hint"><span id="reply-count">0</span> / <span id="reply-max">1000</span></span>
+            <button type="submit" class="btn btn-primary" id="reply-btn">Send reply</button>
+          </div>
+          <p class="hint" id="reply-until" hidden></p>
+          <div class="alert alert-error" id="reply-error" hidden></div>
+        </form>
+        <div class="alert alert-info" id="reply-locked" hidden>This case is closed. Please submit a new report if the issue continues.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> <span data-building>Lily Rose Apartment</span> · <a href="privacy.html">Privacy notice</a></p>
+      <p data-contact hidden></p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+  <script src="track.js"></script>
+</body>
+</html>
